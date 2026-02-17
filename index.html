@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vị thần của những quyết định - Xáo bài 2s</title>
+    <title>Vị thần của những quyết định</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -20,12 +20,64 @@
             position: relative;
             overflow-x: hidden;
         }
+        /* Twinkling stars + shooting stars background */
         body::before {
             content: "";
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
-            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.05"><path d="M10,50 Q30,30 50,50 T90,50" stroke="%23d4af37" fill="none" stroke-width="0.5"/><circle cx="20" cy="20" r="2" fill="%23d4af37"/><circle cx="80" cy="80" r="2" fill="%23d4af37"/><circle cx="80" cy="20" r="2" fill="%23d4af37"/><circle cx="20" cy="80" r="2" fill="%23d4af37"/></svg>');
+            background-image: 
+                radial-gradient(2px 2px at 10px 20px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 30px 80px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 70px 40px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 120px 150px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 180px 90px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 50px 170px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 150px 30px, #fff, rgba(0,0,0,0)),
+                repeating-linear-gradient(transparent, transparent);
+            background-size: 200px 200px;
+            animation: twinkle 4s infinite;
             pointer-events: none;
+            z-index: 0;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+        /* Shooting stars */
+        .shooting-star {
+            position: absolute;
+            width: 150px;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.8), transparent);
+            opacity: 0;
+            transform: rotate(-20deg);
+            z-index: 1;
+            pointer-events: none;
+            animation: shoot 6s linear infinite;
+        }
+        .shooting-star:nth-child(1) { top: 10%; left: -10%; animation-delay: 0s; }
+        .shooting-star:nth-child(2) { top: 30%; left: -10%; animation-delay: 2s; }
+        .shooting-star:nth-child(3) { top: 50%; left: -10%; animation-delay: 4s; }
+        .shooting-star:nth-child(4) { top: 70%; left: -10%; animation-delay: 1s; }
+        .shooting-star:nth-child(5) { top: 90%; left: -10%; animation-delay: 3s; }
+        @keyframes shoot {
+            0% { left: -10%; opacity: 0; }
+            10% { opacity: 1; }
+            100% { left: 110%; opacity: 0; }
+        }
+        /* Random lightning flashes */
+        .lightning {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255,255,200,0.1);
+            pointer-events: none;
+            z-index: 0;
+            animation: lightning 12s infinite;
+        }
+        @keyframes lightning {
+            0%, 95%, 98%, 100% { opacity: 0; }
+            96% { opacity: 0.3; }
+            97% { opacity: 0.1; }
         }
         .container {
             text-align: center;
@@ -41,20 +93,45 @@
         .container.shuffling .action-btn:not(:disabled) {
             opacity: 0.5;
         }
+        /* Ripple effect for button */
+        .ripple-btn {
+            position: relative;
+            overflow: hidden;
+        }
+        .ripple-btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255,215,0,0.5);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1, 1) translate(-50%, -50%);
+            transform-origin: 50% 50%;
+        }
+        .ripple-btn:focus:not(:active)::after {
+            animation: ripple 0.6s ease-out;
+        }
+        @keyframes ripple {
+            0% { transform: scale(0, 0); opacity: 0.5; }
+            100% { transform: scale(20, 20); opacity: 0; }
+        }
         h1 {
             font-family: 'Playfair Display', serif;
             font-size: 2.5rem;
             font-weight: 700;
             letter-spacing: 4px;
             color: #e5c687;
-            text-shadow: 2px 2px 0px #3f2e1b, 4px 4px 0px #00000040;
+            text-shadow: 2px 2px 0px #3f2e1b, 4px 4px 0px #00000040, 0 0 20px #ffd700;
             margin-bottom: 8px;
             text-transform: uppercase;
             animation: titleGlow 3s infinite;
         }
         @keyframes titleGlow {
-            0%, 100% { text-shadow: 2px 2px 0px #3f2e1b, 4px 4px 0px #00000040; }
-            50% { text-shadow: 2px 2px 10px #e5c687, 4px 4px 0px #00000060; }
+            0%, 100% { text-shadow: 2px 2px 0px #3f2e1b, 4px 4px 0px #00000040, 0 0 20px #ffd700; }
+            50% { text-shadow: 2px 2px 10px #e5c687, 4px 4px 0px #00000060, 0 0 40px #ffaa00; }
         }
         .subtitle {
             color: #c0a16b;
@@ -72,6 +149,25 @@
             justify-content: center;
             position: relative;
             min-height: 520px;
+        }
+        .card-wrapper::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,215,0,0.2) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 1;
+            animation: rotateGlow 10s linear infinite;
+            filter: blur(30px);
+            pointer-events: none;
+        }
+        @keyframes rotateGlow {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
         }
         .card {
             width: 340px;
@@ -96,28 +192,30 @@
             z-index: 5;
         }
         .card:hover {
-            transform: scale(1.02) translateY(-5px);
+            transform: scale(1.02) translateY(-5px) rotate(1deg);
             box-shadow: 
                 0 35px 50px rgba(0, 0, 0, 0.8),
                 0 0 0 2px #4a3727,
                 0 0 0 6px #e5b87b,
-                inset 0 0 30px rgba(0,0,0,0.2);
+                inset 0 0 30px rgba(0,0,0,0.2),
+                0 0 30px #ffd700;
         }
         .card.draw-effect {
             animation: drawPulse 0.3s ease;
         }
         @keyframes drawPulse {
             0% { transform: scale(1); box-shadow: 0 0 0 2px #4a3727, 0 0 0 6px #b38b5b; }
-            50% { transform: scale(1.03); box-shadow: 0 0 0 4px #e5c687, 0 0 20px #ffd700; }
+            50% { transform: scale(1.03); box-shadow: 0 0 0 4px #e5c687, 0 0 30px #ffd700; }
             100% { transform: scale(1); box-shadow: 0 0 0 2px #4a3727, 0 0 0 6px #b38b5b; }
         }
         .card.show-front {
-            animation: cardReveal 0.5s ease;
+            animation: cardReveal 0.6s ease;
         }
         @keyframes cardReveal {
-            0% { box-shadow: 0 0 0 2px #4a3727, 0 0 0 6px #b38b5b; }
-            50% { box-shadow: 0 0 20px 2px #e5c687, 0 0 30px 6px #ffd700; }
-            100% { box-shadow: 0 0 0 2px #4a3727, 0 0 0 6px #b38b5b; }
+            0% { box-shadow: 0 0 0 2px #4a3727, 0 0 0 6px #b38b5b; filter: drop-shadow(0 0 5px #b38b5b); }
+            30% { box-shadow: 0 0 20px 2px #e5c687, 0 0 40px 6px #ffd700; filter: drop-shadow(0 0 20px gold); }
+            70% { box-shadow: 0 0 15px 2px #e5c687, 0 0 30px 6px #ffd700; filter: drop-shadow(0 0 15px gold); }
+            100% { box-shadow: 0 0 0 2px #4a3727, 0 0 0 6px #b38b5b; filter: drop-shadow(0 0 5px #b38b5b); }
         }
         .draw-ghost {
             position: absolute;
@@ -141,6 +239,15 @@
             80% { opacity: 0.8; transform: translateX(-50%) rotate(-5deg); }
             100% { bottom: 70%; opacity: 0; transform: translateX(-50%) rotate(0deg); }
         }
+        #particleCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
         .card-back {
             display: flex;
             flex-direction: column;
@@ -155,6 +262,7 @@
             margin-bottom: 20px;
             opacity: 0.8;
             animation: floatSymbol 3s infinite ease-in-out;
+            filter: drop-shadow(0 0 5px #b38b5b);
         }
         @keyframes floatSymbol {
             0%, 100% { transform: translateY(0); }
@@ -209,7 +317,7 @@
             margin-bottom: 20px;
             line-height: 1.3;
             font-family: 'Playfair Display', serif;
-            text-shadow: 1px 1px 0 #d4b185;
+            text-shadow: 1px 1px 0 #d4b185, 0 0 10px rgba(255,215,0,0.5);
             border-left: 3px solid #b38b5b;
             padding-left: 15px;
             text-align: left;
@@ -254,6 +362,11 @@
         }
         .shuffle-overlay.active {
             opacity: 1;
+            animation: overlayPulse 0.5s infinite alternate;
+        }
+        @keyframes overlayPulse {
+            from { filter: drop-shadow(0 0 10px gold); }
+            to { filter: drop-shadow(0 0 30px orange); }
         }
         .card-ghost {
             position: absolute;
@@ -270,16 +383,8 @@
             animation-duration: 1.6s;
             animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
             animation-iteration-count: infinite;
-            background-image: radial-gradient(circle at 30% 30%, rgba(255,215,0,0.3), transparent);
+            background-image: radial-gradient(circle at 30% 30%, rgba(255,215,0,0.4), transparent);
         }
-        /* Các animation giữ nguyên */
-        @keyframes shuffleWild1 { 0% { bottom: -20px; opacity: 0; transform: rotate(0deg) scale(0.6); } 15% { opacity: 1; transform: rotate(30deg) scale(1); } 40% { bottom: 30%; left: 10%; transform: rotate(180deg) scale(1.2); } 70% { bottom: 70%; left: 30%; transform: rotate(360deg) scale(0.9); } 100% { bottom: 110%; opacity: 0; transform: rotate(720deg) scale(0.5); } }
-        @keyframes shuffleWild2 { 0% { bottom: -20px; opacity: 0; transform: rotate(-10deg) scale(0.7); } 20% { opacity: 1; left: 20%; transform: rotate(20deg) scale(1.1); } 50% { bottom: 50%; left: 60%; transform: rotate(200deg) scale(1.3); } 80% { bottom: 80%; left: 40%; transform: rotate(400deg) scale(0.8); } 100% { bottom: 110%; opacity: 0; transform: rotate(600deg) scale(0.5); } }
-        @keyframes shuffleWild3 { 0% { bottom: -20px; opacity: 0; transform: rotate(0deg) scale(0.5); } 10% { opacity: 1; transform: rotate(60deg) scale(1.2); } 30% { bottom: 20%; left: 70%; transform: rotate(200deg) scale(1.4); } 60% { bottom: 60%; left: 20%; transform: rotate(380deg) scale(1); } 100% { bottom: 110%; opacity: 0; transform: rotate(720deg) scale(0.4); } }
-        @keyframes shuffleWild4 { 0% { bottom: -20px; opacity: 0; transform: translateX(0) rotate(0deg); } 20% { opacity: 1; left: 40%; transform: translateX(-30px) rotate(90deg); } 45% { bottom: 40%; left: 80%; transform: translateX(20px) rotate(200deg); } 75% { bottom: 75%; left: 15%; transform: translateX(-20px) rotate(360deg); } 100% { bottom: 110%; opacity: 0; transform: translateX(0) rotate(540deg); } }
-        @keyframes shuffleWild5 { 0% { bottom: -20px; opacity: 0; transform: rotate(0deg); } 25% { bottom: 25%; left: 10%; opacity: 1; transform: rotate(120deg); } 50% { bottom: 55%; left: 70%; transform: rotate(260deg) scale(1.2); } 75% { bottom: 80%; left: 30%; opacity: 0.8; transform: rotate(400deg); } 100% { bottom: 110%; opacity: 0; transform: rotate(600deg); } }
-        @keyframes shuffleWild6 { 0% { bottom: -20px; opacity: 0; transform: scale(0.5) rotate(0deg); } 20% { bottom: 20%; left: 60%; opacity: 1; transform: scale(1.3) rotate(80deg); } 50% { bottom: 50%; left: 10%; transform: scale(1) rotate(220deg); } 80% { bottom: 80%; left: 80%; opacity: 0.6; transform: scale(0.8) rotate(400deg); } 100% { bottom: 110%; opacity: 0; transform: scale(0.4) rotate(600deg); } }
-        @keyframes shuffleWild7 { 0% { bottom: -20px; opacity: 0; transform: rotate(0deg); } 15% { opacity: 1; left: 30%; transform: rotate(30deg) scale(1.1); } 40% { bottom: 35%; left: 85%; transform: rotate(200deg) scale(1.3); } 65% { bottom: 70%; left: 5%; transform: rotate(380deg); } 100% { bottom: 110%; opacity: 0; transform: rotate(720deg); } }
         .card-ghost:nth-child(7n+1) { animation: shuffleWild1 1.5s linear infinite; }
         .card-ghost:nth-child(7n+2) { animation: shuffleWild2 1.8s linear infinite; }
         .card-ghost:nth-child(7n+3) { animation: shuffleWild3 2.0s linear infinite; }
@@ -287,8 +392,16 @@
         .card-ghost:nth-child(7n+5) { animation: shuffleWild5 2.2s linear infinite; }
         .card-ghost:nth-child(7n+6) { animation: shuffleWild6 1.9s linear infinite; }
         .card-ghost:nth-child(7n+7) { animation: shuffleWild7 2.1s linear infinite; }
-        /* Vị trí ngang cho 50 lá (giữ nguyên) */
-        .card-ghost:nth-child(1) { left: 2%; } .card-ghost:nth-child(2) { left: 8%; } .card-ghost:nth-child(3) { left: 14%; } .card-ghost:nth-child(4) { left: 20%; } .card-ghost:nth-child(5) { left: 26%; } .card-ghost:nth-child(6) { left: 32%; } .card-ghost:nth-child(7) { left: 38%; } .card-ghost:nth-child(8) { left: 44%; } .card-ghost:nth-child(9) { left: 50%; } .card-ghost:nth-child(10) { left: 56%; } .card-ghost:nth-child(11) { left: 62%; } .card-ghost:nth-child(12) { left: 68%; } .card-ghost:nth-child(13) { left: 74%; } .card-ghost:nth-child(14) { left: 80%; } .card-ghost:nth-child(15) { left: 86%; } .card-ghost:nth-child(16) { left: 92%; } .card-ghost:nth-child(17) { left: 5%; } .card-ghost:nth-child(18) { left: 12%; } .card-ghost:nth-child(19) { left: 19%; } .card-ghost:nth-child(20) { left: 26%; } .card-ghost:nth-child(21) { left: 33%; } .card-ghost:nth-child(22) { left: 40%; } .card-ghost:nth-child(23) { left: 47%; } .card-ghost:nth-child(24) { left: 54%; } .card-ghost:nth-child(25) { left: 61%; } .card-ghost:nth-child(26) { left: 68%; } .card-ghost:nth-child(27) { left: 75%; } .card-ghost:nth-child(28) { left: 82%; } .card-ghost:nth-child(29) { left: 89%; } .card-ghost:nth-child(30) { left: 96%; } .card-ghost:nth-child(31) { left: 3%; } .card-ghost:nth-child(32) { left: 10%; } .card-ghost:nth-child(33) { left: 17%; } .card-ghost:nth-child(34) { left: 24%; } .card-ghost:nth-child(35) { left: 31%; } .card-ghost:nth-child(36) { left: 38%; } .card-ghost:nth-child(37) { left: 45%; } .card-ghost:nth-child(38) { left: 52%; } .card-ghost:nth-child(39) { left: 59%; } .card-ghost:nth-child(40) { left: 66%; } .card-ghost:nth-child(41) { left: 73%; } .card-ghost:nth-child(42) { left: 80%; } .card-ghost:nth-child(43) { left: 87%; } .card-ghost:nth-child(44) { left: 94%; } .card-ghost:nth-child(45) { left: 7%; } .card-ghost:nth-child(46) { left: 21%; } .card-ghost:nth-child(47) { left: 35%; } .card-ghost:nth-child(48) { left: 49%; } .card-ghost:nth-child(49) { left: 63%; } .card-ghost:nth-child(50) { left: 77%; }
+        @keyframes shuffleWild1 { 0% { bottom: -20px; opacity: 0; transform: rotate(0deg) scale(0.6); } 15% { opacity: 0.9; transform: rotate(30deg) scale(1); } 40% { bottom: 30%; left: 10%; transform: rotate(180deg) scale(1.2); } 70% { bottom: 70%; left: 30%; transform: rotate(360deg) scale(0.9); } 100% { bottom: 110%; opacity: 0; transform: rotate(720deg) scale(0.5); } }
+        @keyframes shuffleWild2 { 0% { bottom: -20px; opacity: 0; transform: rotate(-10deg) scale(0.7); } 20% { opacity: 1; left: 20%; transform: rotate(20deg) scale(1.1); } 50% { bottom: 50%; left: 60%; transform: rotate(200deg) scale(1.3); } 80% { bottom: 80%; left: 40%; transform: rotate(400deg) scale(0.8); } 100% { bottom: 110%; opacity: 0; transform: rotate(600deg) scale(0.5); } }
+        @keyframes shuffleWild3 { 0% { bottom: -20px; opacity: 0; transform: rotate(0deg) scale(0.5); } 10% { opacity: 1; transform: rotate(60deg) scale(1.2); } 30% { bottom: 20%; left: 70%; transform: rotate(200deg) scale(1.4); } 60% { bottom: 60%; left: 20%; transform: rotate(380deg) scale(1); } 100% { bottom: 110%; opacity: 0; transform: rotate(720deg) scale(0.4); } }
+        @keyframes shuffleWild4 { 0% { bottom: -20px; opacity: 0; transform: translateX(0) rotate(0deg); } 20% { opacity: 1; left: 40%; transform: translateX(-30px) rotate(90deg); } 45% { bottom: 40%; left: 80%; transform: translateX(20px) rotate(200deg); } 75% { bottom: 75%; left: 15%; transform: translateX(-20px) rotate(360deg); } 100% { bottom: 110%; opacity: 0; transform: translateX(0) rotate(540deg); } }
+        @keyframes shuffleWild5 { 0% { bottom: -20px; opacity: 0; transform: rotate(0deg); } 25% { bottom: 25%; left: 10%; opacity: 1; transform: rotate(120deg); } 50% { bottom: 55%; left: 70%; transform: rotate(260deg) scale(1.2); } 75% { bottom: 80%; left: 30%; opacity: 0.8; transform: rotate(400deg); } 100% { bottom: 110%; opacity: 0; transform: rotate(600deg); } }
+        @keyframes shuffleWild6 { 0% { bottom: -20px; opacity: 0; transform: scale(0.5) rotate(0deg); } 20% { bottom: 20%; left: 60%; opacity: 1; transform: scale(1.3) rotate(80deg); } 50% { bottom: 50%; left: 10%; transform: scale(1) rotate(220deg); } 80% { bottom: 80%; left: 80%; opacity: 0.6; transform: scale(0.8) rotate(400deg); } 100% { bottom: 110%; opacity: 0; transform: scale(0.4) rotate(600deg); } }
+        @keyframes shuffleWild7 { 0% { bottom: -20px; opacity: 0; transform: rotate(0deg); } 15% { opacity: 1; left: 30%; transform: rotate(30deg) scale(1.1); } 40% { bottom: 35%; left: 85%; transform: rotate(200deg) scale(1.3); } 65% { bottom: 70%; left: 5%; transform: rotate(380deg); } 100% { bottom: 110%; opacity: 0; transform: rotate(720deg); } }
+        /* 100 vị trí (giữ nguyên) */
+        .card-ghost:nth-child(1) { left: 2%; } .card-ghost:nth-child(2) { left: 6%; } .card-ghost:nth-child(3) { left: 10%; } .card-ghost:nth-child(4) { left: 14%; } .card-ghost:nth-child(5) { left: 18%; } .card-ghost:nth-child(6) { left: 22%; } .card-ghost:nth-child(7) { left: 26%; } .card-ghost:nth-child(8) { left: 30%; } .card-ghost:nth-child(9) { left: 34%; } .card-ghost:nth-child(10) { left: 38%; } .card-ghost:nth-child(11) { left: 42%; } .card-ghost:nth-child(12) { left: 46%; } .card-ghost:nth-child(13) { left: 50%; } .card-ghost:nth-child(14) { left: 54%; } .card-ghost:nth-child(15) { left: 58%; } .card-ghost:nth-child(16) { left: 62%; } .card-ghost:nth-child(17) { left: 66%; } .card-ghost:nth-child(18) { left: 70%; } .card-ghost:nth-child(19) { left: 74%; } .card-ghost:nth-child(20) { left: 78%; } .card-ghost:nth-child(21) { left: 82%; } .card-ghost:nth-child(22) { left: 86%; } .card-ghost:nth-child(23) { left: 90%; } .card-ghost:nth-child(24) { left: 94%; } .card-ghost:nth-child(25) { left: 98%; } .card-ghost:nth-child(26) { left: 3%; } .card-ghost:nth-child(27) { left: 7%; } .card-ghost:nth-child(28) { left: 11%; } .card-ghost:nth-child(29) { left: 15%; } .card-ghost:nth-child(30) { left: 19%; } .card-ghost:nth-child(31) { left: 23%; } .card-ghost:nth-child(32) { left: 27%; } .card-ghost:nth-child(33) { left: 31%; } .card-ghost:nth-child(34) { left: 35%; } .card-ghost:nth-child(35) { left: 39%; } .card-ghost:nth-child(36) { left: 43%; } .card-ghost:nth-child(37) { left: 47%; } .card-ghost:nth-child(38) { left: 51%; } .card-ghost:nth-child(39) { left: 55%; } .card-ghost:nth-child(40) { left: 59%; } .card-ghost:nth-child(41) { left: 63%; } .card-ghost:nth-child(42) { left: 67%; } .card-ghost:nth-child(43) { left: 71%; } .card-ghost:nth-child(44) { left: 75%; } .card-ghost:nth-child(45) { left: 79%; } .card-ghost:nth-child(46) { left: 83%; } .card-ghost:nth-child(47) { left: 87%; } .card-ghost:nth-child(48) { left: 91%; } .card-ghost:nth-child(49) { left: 95%; } .card-ghost:nth-child(50) { left: 99%; } 
+        .card-ghost:nth-child(51) { left: 4%; } .card-ghost:nth-child(52) { left: 8%; } .card-ghost:nth-child(53) { left: 12%; } .card-ghost:nth-child(54) { left: 16%; } .card-ghost:nth-child(55) { left: 20%; } .card-ghost:nth-child(56) { left: 24%; } .card-ghost:nth-child(57) { left: 28%; } .card-ghost:nth-child(58) { left: 32%; } .card-ghost:nth-child(59) { left: 36%; } .card-ghost:nth-child(60) { left: 40%; } .card-ghost:nth-child(61) { left: 44%; } .card-ghost:nth-child(62) { left: 48%; } .card-ghost:nth-child(63) { left: 52%; } .card-ghost:nth-child(64) { left: 56%; } .card-ghost:nth-child(65) { left: 60%; } .card-ghost:nth-child(66) { left: 64%; } .card-ghost:nth-child(67) { left: 68%; } .card-ghost:nth-child(68) { left: 72%; } .card-ghost:nth-child(69) { left: 76%; } .card-ghost:nth-child(70) { left: 80%; } .card-ghost:nth-child(71) { left: 84%; } .card-ghost:nth-child(72) { left: 88%; } .card-ghost:nth-child(73) { left: 92%; } .card-ghost:nth-child(74) { left: 96%; } .card-ghost:nth-child(75) { left: 5%; } .card-ghost:nth-child(76) { left: 9%; } .card-ghost:nth-child(77) { left: 13%; } .card-ghost:nth-child(78) { left: 17%; } .card-ghost:nth-child(79) { left: 21%; } .card-ghost:nth-child(80) { left: 25%; } .card-ghost:nth-child(81) { left: 29%; } .card-ghost:nth-child(82) { left: 33%; } .card-ghost:nth-child(83) { left: 37%; } .card-ghost:nth-child(84) { left: 41%; } .card-ghost:nth-child(85) { left: 45%; } .card-ghost:nth-child(86) { left: 49%; } .card-ghost:nth-child(87) { left: 53%; } .card-ghost:nth-child(88) { left: 57%; } .card-ghost:nth-child(89) { left: 61%; } .card-ghost:nth-child(90) { left: 65%; } .card-ghost:nth-child(91) { left: 69%; } .card-ghost:nth-child(92) { left: 73%; } .card-ghost:nth-child(93) { left: 77%; } .card-ghost:nth-child(94) { left: 81%; } .card-ghost:nth-child(95) { left: 85%; } .card-ghost:nth-child(96) { left: 89%; } .card-ghost:nth-child(97) { left: 93%; } .card-ghost:nth-child(98) { left: 97%; } .card-ghost:nth-child(99) { left: 1%; } .card-ghost:nth-child(100) { left: 95%; }
         .button-group {
             display: flex;
             gap: 20px;
@@ -311,7 +424,7 @@
             border-radius: 60px;
             cursor: pointer;
             transition: all 0.3s;
-            box-shadow: 0 8px 0 #5f4a2e, 0 12px 20px rgba(0,0,0,0.3);
+            box-shadow: 0 8px 0 #5f4a2e, 0 12px 20px rgba(0,0,0,0.3), 0 0 15px #ffd700;
             background-color: #281f15;
             min-width: 160px;
         }
@@ -322,7 +435,7 @@
             left: -60%;
             width: 200%;
             height: 200%;
-            background: linear-gradient(90deg, transparent, rgba(255,215,0,0.3), transparent);
+            background: linear-gradient(90deg, transparent, rgba(255,215,0,0.4), transparent);
             transform: rotate(25deg);
             animation: shimmer 4s infinite;
             pointer-events: none;
@@ -334,12 +447,12 @@
         }
         .action-btn:hover:not(:disabled) {
             background-color: #3f2f20;
-            transform: translateY(-3px);
-            box-shadow: 0 11px 0 #5f4a2e, 0 15px 25px rgba(0,0,0,0.4);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 11px 0 #5f4a2e, 0 15px 25px rgba(0,0,0,0.4), 0 0 30px #ffaa00;
         }
         .action-btn:active:not(:disabled) {
-            transform: translateY(4px);
-            box-shadow: 0 4px 0 #5f4a2e, 0 10px 15px rgba(0,0,0,0.3);
+            transform: translateY(4px) scale(1);
+            box-shadow: 0 4px 0 #5f4a2e, 0 10px 15px rgba(0,0,0,0.3), 0 0 20px #ffaa00;
         }
         .action-btn:disabled {
             opacity: 0.5;
@@ -365,7 +478,7 @@
             padding: 5px 12px;
             border-radius: 40px;
             border: 1px solid #b38b5b;
-            box-shadow: inset 0 1px 3px #00000050;
+            box-shadow: inset 0 1px 3px #00000050, 0 0 10px #ffd70040;
         }
         .note {
             color: #8f7b62;
@@ -375,6 +488,13 @@
     </style>
 </head>
 <body>
+    <div class="lightning"></div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star"></div>
+    <canvas id="particleCanvas"></canvas>
     <div class="container" id="container">
         <h1>✦ Vị thần ✦</h1>
         <div class="subtitle">của những quyết định</div>
@@ -394,13 +514,12 @@
             </div>
 
             <div class="shuffle-overlay" id="shuffleOverlay">
-                <!-- 50 card-ghost -->
-                <div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div><div class="card-ghost"></div>
+                <!-- 100 card-ghost sẽ được thêm bằng JS -->
             </div>
         </div>
 
         <div class="button-group">
-            <button class="action-btn" id="shuffleButton">✧ XÁO BÀI ✧</button>
+            <button class="action-btn ripple-btn" id="shuffleButton">✧ XÁO BÀI ✧</button>
         </div>
 
         <div class="instruction">
@@ -412,61 +531,62 @@
 
     <script>
         (function() {
+            // 54 thông điệp song ngữ
             const answers = [
-                { vi: "Hãy lắng nghe trái tim mình.", en: "Listen to your heart." },
-                { vi: "Đừng do dự, hãy tiến lên.", en: "Don't hesitate, move forward." },
-                { vi: "Mọi chuyện rồi sẽ ổn thôi.", en: "Everything will be fine." },
-                { vi: "Hãy tin vào bản thân.", en: "Believe in yourself." },
-                { vi: "Thời gian sẽ cho bạn câu trả lời.", en: "Time will give you the answer." },
-                { vi: "Hãy buông bỏ những muộn phiền.", en: "Let go of your worries." },
-                { vi: "Tình yêu đang đến gần.", en: "Love is near." },
-                { vi: "Kiên nhẫn là chìa khóa.", en: "Patience is key." },
-                { vi: "Hãy học cách tha thứ.", en: "Learn to forgive." },
-                { vi: "Thay đổi là điều tất yếu.", en: "Change is inevitable." },
-                { vi: "Hãy sống cho hiện tại.", en: "Live in the present." },
-                { vi: "Đừng sợ thất bại.", en: "Don't fear failure." },
-                { vi: "Hãy theo đuổi đam mê.", en: "Follow your passion." },
-                { vi: "Bạn đang đi đúng hướng.", en: "You are on the right track." },
-                { vi: "Hãy mở lòng đón nhận.", en: "Open your heart to receive." },
-                { vi: "Một cơ hội mới đang đến.", en: "A new opportunity is coming." },
-                { vi: "Hãy trân trọng những gì bạn có.", en: "Appreciate what you have." },
-                { vi: "Đừng nhìn lại quá khứ.", en: "Don't look back at the past." },
-                { vi: "Hãy hành động ngay.", en: "Take action now." },
-                { vi: "Sự thật sẽ được phơi bày.", en: "The truth will be revealed." },
-                { vi: "Hãy cẩn trọng với lời nói.", en: "Be careful with your words." },
-                { vi: "Bạn cần nghỉ ngơi.", en: "You need to rest." },
-                { vi: "Hãy cho đi để nhận lại.", en: "Give and you shall receive." },
-                { vi: "Đừng so sánh mình với ai.", en: "Don't compare yourself to others." },
-                { vi: "Hãy kiên định với mục tiêu.", en: "Stay true to your goals." },
-                { vi: "Mọi khó khăn rồi sẽ qua.", en: "Every difficulty will pass." },
-                { vi: "Tình bạn là vô giá.", en: "Friendship is priceless." },
-                { vi: "Hãy lắng nghe người khác.", en: "Listen to others." },
-                { vi: "Đôi khi im lặng là vàng.", en: "Sometimes silence is golden." },
-                { vi: "Hãy tin vào vũ trụ.", en: "Trust the universe." },
-                { vi: "Bạn mạnh mẽ hơn bạn nghĩ.", en: "You are stronger than you think." },
-                { vi: "Hãy chấp nhận sự thật.", en: "Accept the truth." },
-                { vi: "Đừng bỏ cuộc.", en: "Don't give up." },
-                { vi: "Hãy tìm niềm vui trong những điều nhỏ bé.", en: "Find joy in small things." },
-                { vi: "Sự nghiệp của bạn đang thăng hoa.", en: "Your career is flourishing." },
-                { vi: "Hãy chăm sóc sức khỏe.", en: "Take care of your health." },
-                { vi: "Một chuyến đi sẽ giúp bạn thư giãn.", en: "A trip will help you relax." },
-                { vi: "Hãy học hỏi từ sai lầm.", en: "Learn from mistakes." },
-                { vi: "Đừng quá lo lắng.", en: "Don't worry too much." },
-                { vi: "Hãy chia sẻ yêu thương.", en: "Share your love." },
-                { vi: "Sự giàu có đang đến.", en: "Wealth is coming." },
-                { vi: "Hãy giữ vững niềm tin.", en: "Keep your faith." },
-                { vi: "Đừng phán xét người khác.", en: "Don't judge others." },
-                { vi: "Hãy tận hưởng cuộc sống.", en: "Enjoy life." },
-                { vi: "Một người bạn cũ sẽ xuất hiện.", en: "An old friend will reappear." },
-                { vi: "Hãy viết ra những suy nghĩ.", en: "Write down your thoughts." },
-                { vi: "Đừng trì hoãn.", en: "Don't procrastinate." },
-                { vi: "Hãy thể hiện bản thân.", en: "Express yourself." },
-                { vi: "Bạn đang được bảo vệ.", en: "You are protected." },
-                { vi: "Hãy cầu nguyện nếu bạn cảm thấy cần.", en: "Pray if you feel the need." },
-                { vi: "Mọi sự kiện đều có lý do.", en: "Everything happens for a reason." },
-                { vi: "Hãy dũng cảm đối mặt.", en: "Be brave to face it." },
-                { vi: "Tình yêu gia đình là trên hết.", en: "Family love comes first." },
-                { vi: "Hãy để thời gian chữa lành.", en: "Let time heal." }
+                { vi: "Đừng Nghi Ngờ Nữa", en: "Don't Doubt Anymore" },
+                { vi: "Không!", en: "No!" },
+                { vi: "Tin Vào Trực Giác Của Bạn", en: "Trust Your Intuition" },
+                { vi: "Đặt Niềm Tin Vào Chính Mình", en: "Believe In Yourself" },
+                { vi: "Không Thuận Lợi Ở Thời Điểm Này", en: "Not Favorable At This Time" },
+                { vi: "Phụ Thuộc Vào Bạn", en: "Depends On You" },
+                { vi: "Mở Lòng Đón Nhận", en: "Open Your Heart To Receive" },
+                { vi: "Thời Gian Sẽ Trả Lời", en: "Time Will Tell" },
+                { vi: "Kiên Định", en: "Be Steadfast" },
+                { vi: "Cố Gắng Thêm", en: "Try Harder" },
+                { vi: "Đừng Do Dự", en: "Don't Hesitate" },
+                { vi: "Điều Đó Sẽ Làm Cho Mọi Thứ Thú Vị", en: "That Will Make Things Interesting" },
+                { vi: "Chủ Động", en: "Take Initiative" },
+                { vi: "Cứ Tận Hưởng", en: "Just Enjoy" },
+                { vi: "Hài Lòng Với Hiện Tại", en: "Be Content With The Present" },
+                { vi: "Hành Động Ngay", en: "Act Now" },
+                { vi: "Đừng Cố Chống Lại Sự Thay Đổi", en: "Don't Resist Change" },
+                { vi: "Bạn Đã Sẵn Sàng", en: "You Are Ready" },
+                { vi: "Rắc Rối Đã Qua", en: "Trouble Is Over" },
+                { vi: "Đừng Yêu Cầu Nhiều Hơn Vào Lúc Này", en: "Don't Ask For More Right Now" },
+                { vi: "Mặc Kệ Đi", en: "Let It Go" },
+                { vi: "Đừng Lo Lắng", en: "Don't Worry" },
+                { vi: "Có Thể Yên Tâm", en: "You Can Rest Assured" },
+                { vi: "Đã Quá Trễ", en: "It's Too Late" },
+                { vi: "Cứ Đặt Cược Vào Nó", en: "Go Ahead And Bet On It" },
+                { vi: "Nâng Cấp Bằng Mọi Cách Có Thể", en: "Upgrade By Any Means Possible" },
+                { vi: "Khó Nhưng Đáng", en: "Difficult But Worth It" },
+                { vi: "Chi Phí Thời Gian", en: "Cost Of Time" },
+                { vi: "Cân Nhắc Lại", en: "Reconsider" },
+                { vi: "Có Thể", en: "Maybe" },
+                { vi: "Càng Sớm Càng Tốt", en: "The Sooner The Better" },
+                { vi: "Tuyệt Đối Không", en: "Absolutely Not" },
+                { vi: "Rủi Ro Rất Có Thể Xảy Ra", en: "Risk Is Very Likely" },
+                { vi: "Cười Về Điều Đó", en: "Laugh About It" },
+                { vi: "Tiếp Tục Kiên Trì Sẽ Được Đền Đáp", en: "Perseverance Will Be Rewarded" },
+                { vi: "Kiên Nhẫn", en: "Be Patient" },
+                { vi: "Mọi Thứ Tiến Triển Tốt", en: "Everything Is Progressing Well" },
+                { vi: "Niềm Vui Chỉ Là Tạm Thời", en: "Joy Is Only Temporary" },
+                { vi: "Tiếp Tục", en: "Continue" },
+                { vi: "Bạn Sẽ Thất Vọng", en: "You Will Be Disappointed" },
+                { vi: "Suy Nghĩ Cẩn Trọng", en: "Think Carefully" },
+                { vi: "Niềm Tin Của Bạn Có Thể Bị Phản Bội", en: "Your Trust May Be Betrayed" },
+                { vi: "Vượt Tầm Kiểm Soát Của Bạn", en: "Beyond Your Control" },
+                { vi: "Nắm Bắt Cơ Hội", en: "Seize The Opportunity" },
+                { vi: "Lắng Nghe Người Bên Cạnh", en: "Listen To The Person Next To You" },
+                { vi: "Bạn Đã Đúng", en: "You Are Right" },
+                { vi: "Đừng Đặt Cược", en: "Don't Bet On It" },
+                { vi: "Thiết Lập Thứ Tự Ưu Tiên", en: "Set Priorities" },
+                { vi: "Nó Sẽ Mang Lại May Mắn", en: "It Will Bring Luck" },
+                { vi: "Chắc Chắn", en: "Certainly" },
+                { vi: "Một Điều Mới Mẻ Sắp Đến", en: "Something New Is Coming" },
+                { vi: "Thời Điểm Hoàn Hảo", en: "Perfect Timing" },
+                { vi: "Đánh Đổi Xứng Đáng", en: "A Worthy Trade-off" },
+                { vi: "Chờ Đợi", en: "Wait" }
             ];
 
             const container = document.getElementById('container');
@@ -476,9 +596,65 @@
             const answerEn = document.getElementById('answerEn');
             const shuffleBtn = document.getElementById('shuffleButton');
             const overlay = document.getElementById('shuffleOverlay');
+            const canvas = document.getElementById('particleCanvas');
+            let ctx = canvas ? canvas.getContext('2d') : null;
 
             let isShuffling = false;
             let shuffleTimeout = null;
+
+            // Tạo 100 lá bài ảo cho overlay
+            for (let i = 0; i < 100; i++) {
+                const ghost = document.createElement('div');
+                ghost.className = 'card-ghost';
+                overlay.appendChild(ghost);
+            }
+
+            // Particle system - giảm số lượng cho nhẹ nhàng
+            let particles = [];
+            function createParticles(x, y) {
+                for (let i = 0; i < 15; i++) { // Giảm từ 30 xuống 15
+                    particles.push({
+                        x: x,
+                        y: y,
+                        vx: (Math.random() - 0.5) * 6,
+                        vy: (Math.random() - 0.5) * 6 - 4,
+                        size: Math.random() * 6 + 2,
+                        life: 1,
+                        color: `hsl(${Math.random() * 30 + 45}, 100%, 60%)`
+                    });
+                }
+            }
+
+            function drawParticles() {
+                if (!ctx || !canvas) return;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.2;
+                    p.life -= 0.01;
+                    if (p.life <= 0 || p.y > canvas.height + 50) {
+                        particles.splice(i, 1);
+                        continue;
+                    }
+                    ctx.globalAlpha = p.life;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.fill();
+                }
+                requestAnimationFrame(drawParticles);
+            }
+
+            function resizeCanvas() {
+                if (!canvas) return;
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+            drawParticles();
 
             function createDrawEffect() {
                 if (!cardWrapper) return;
@@ -490,6 +666,11 @@
                     ghost.removeEventListener('animationend', onEnd);
                     if (ghost.parentNode) ghost.remove();
                 });
+
+                const rect = card.getBoundingClientRect();
+                createParticles(rect.left + rect.width/2, rect.top + rect.height/2);
+                
+                // Đã loại bỏ hiệu ứng rung
             }
 
             function drawRandomCard() {
@@ -501,6 +682,7 @@
                 const picked = answers[randomIndex];
                 answerVi.textContent = picked.vi;
                 answerEn.textContent = picked.en;
+
                 card.classList.add('show-front');
 
                 card.classList.add('draw-effect');
